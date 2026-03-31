@@ -1,0 +1,15 @@
+{
+  "name": "simple-js-nn",
+  "version": "0.1.0",
+  "description": "Tiny from-scratch neural network in JavaScript (demo)",
+  "main": "train.js",
+  "scripts": {
+    "train": "node train.js",
+    "train-text": "node train_text.js"
+    ,"train-interrogation": "node train_interrogation.js",
+    "predict-interrogation": "node predict_interrogation.js",
+    "serve": "node server.js"
+  },
+  "author": "",
+  "license": "MIT"
+}

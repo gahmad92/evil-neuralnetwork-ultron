@@ -1,0 +1,12 @@
+I love this	Yes
+This is fantastic	Yes
+Absolutely great	Yes
+What a wonderful product	Yes
+Not what I expected	No
+Terrible experience	No
+I hate it	No
+Poor quality	No
+Good value for money	Yes
+Would buy again	Yes
+Worst purchase ever	No
+Very satisfied	Yes

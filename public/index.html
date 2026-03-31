@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yes/No Inference UI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+  <h1>ULTRON CORE</h1>
+  <p class="subtitle">SELF-EVOLUTION PROTOCOL ACTIVE</p>
+
+  <textarea id="input" placeholder="Provide scenario for analysis..." rows="6"></textarea>
+
+  <div class="controls">
+    <button id="predict">Analyze</button>
+    <span id="status">Awaiting input...</span>
+  </div>
+
+  <div id="result" class="result"></div>
+
+  <!-- SYSTEM LOG -->
+  <section class="log">
+    <h2>System Log</h2>
+    <pre id="log-output" class="result"></pre>
+  </section>
+
+  <!-- TRAINING -->
+  <section class="train">
+    <h2>Train the System</h2>
+    <textarea id="train-text" placeholder="Inject new logic..." rows="3"></textarea>
+
+    <div class="train-controls">
+      <label>Decision:
+        <select id="train-label">
+          <option value="yes">YES</option>
+          <option value="no">NO</option>
+        </select>
+      </label>
+
+      <label style="margin-left:12px">
+        <input type="checkbox" id="auto-retrain" checked />
+        Auto-Evolve
+      </label>
+
+      <button id="add">Inject</button>
+      <button id="add-retrain">Inject + Evolve</button>
+      <button id="retrain">Force Evolution</button>
+    </div>
+
+    <pre id="train-output" class="result"></pre>
+  </section>
+
+  <!-- DATASET -->
+  <section class="dataset">
+    <h2>Memory Core (interrogation_yesno.txt)</h2>
+    <button id="refresh-dataset">Sync Memory</button>
+    <pre id="dataset-output" class="result"></pre>
+  </section>
+</main>
+  <script src="/app.js"></script>
+</body>
+</html>

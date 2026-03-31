@@ -1,0 +1,233 @@
+:root{
+  --bg:#05070d;
+  --card:#0b0f1a;
+  --accent:#ff0033;
+  --accent-glow:rgba(255,0,51,0.6);
+  --text:#e6e9ff;
+  --muted:#7a8199;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:"Orbitron","Segoe UI",system-ui,Arial;
+}
+
+body{
+  margin:0;
+  background:radial-gradient(circle at center,#0a0f1f 0%, #02040a 100%);
+  display:flex;
+  min-height:100vh;
+  align-items:center;
+  justify-content:center;
+  color:var(--text);
+}
+
+/* Main Card */
+main{
+  width:720px;
+  background:var(--card);
+  padding:28px;
+  border-radius:12px;
+  box-shadow:0 0 40px rgba(255,0,51,0.08);
+  border:1px solid rgba(255,0,51,0.15);
+  position:relative;
+  overflow:hidden;
+}
+
+/* subtle animated scan line */
+main::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    transparent 0%,
+    rgba(255,0,51,0.08) 50%,
+    transparent 100%
+  );
+  animation:scan 4s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes scan{
+  0%{transform:translateY(-100%)}
+  100%{transform:translateY(100%)}
+}
+
+h1{
+  margin:0 0 14px 0;
+  font-size:22px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--accent);
+  text-shadow:0 0 8px var(--accent-glow);
+}
+
+/* Textarea */
+textarea{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid rgba(255,0,51,0.2);
+  background:#060912;
+  color:var(--text);
+  resize:vertical;
+  font-size:14px;
+  outline:none;
+}
+
+textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 10px var(--accent-glow);
+}
+
+/* Controls */
+.controls{
+  display:flex;
+  align-items:center;
+  margin-top:12px;
+}
+
+/* Button */
+button{
+  background:linear-gradient(135deg,#ff0033,#99001f);
+  color:#fff;
+  padding:10px 16px;
+  border-radius:8px;
+  border:0;
+  cursor:pointer;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:0.2s ease;
+  box-shadow:0 0 10px rgba(255,0,51,0.4);
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(255,0,51,0.7);
+}
+
+/* Status */
+#status{
+  margin-left:14px;
+  color:var(--muted);
+  font-size:13px;
+  font-style:italic;
+}
+
+/* Result */
+.result{
+  margin-top:18px;
+  padding:14px;
+  border-radius:8px;
+  background:#060912;
+  border:1px solid rgba(255,0,51,0.15);
+  font-size:15px;
+}
+
+/* Labels */
+.label-yes{
+  color:#00ff9c;
+  text-shadow:0 0 6px rgba(0,255,156,0.6);
+  font-weight:700;
+}
+
+.label-no{
+  color:#ff0033;
+  text-shadow:0 0 8px rgba(255,0,51,0.8);
+  font-weight:700;
+}
+
+.subtitle{
+  margin:0 0 16px;
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+/* Sections */
+section{
+  margin-top:22px;
+}
+
+h2{
+  font-size:14px;
+  letter-spacing:2px;
+  color:var(--accent);
+  margin-bottom:8px;
+}
+
+/* Log flicker effect */
+.log pre{
+  font-family:monospace;
+  font-size:12px;
+  line-height:1.4;
+  color:#ff4d6d;
+  text-shadow:0 0 4px rgba(255,0,51,0.5);
+}
+
+.log .result{
+  position:relative;
+  background:linear-gradient(180deg,#05080f 0%, #04060b 100%);
+  border:1px solid rgba(255,0,51,0.25);
+  box-shadow:0 0 18px rgba(255,0,51,0.2), inset 0 0 12px rgba(255,0,51,0.12);
+  max-height:220px;
+  overflow:auto;
+}
+
+.log .result::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    rgba(255,0,51,0.08) 0px,
+    rgba(255,0,51,0.08) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  opacity:0.25;
+  pointer-events:none;
+}
+
+.log .result::after{
+  opacity:0.25;
+  animation:logscan 3s linear infinite;
+}
+
+@keyframes logscan{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(100%)}
+}
+
+/* Train controls */
+.train-controls{
+  display:flex;
+  align-items:center;
+  margin-top:10px;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+/* Glitch effect for result */
+.result{
+  position:relative;
+  overflow:hidden;
+}
+
+.result::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,0,51,0.15),
+    transparent
+  );
+  animation:glitch 2s infinite;
+}
+
+@keyframes glitch{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(100%)}
+}
